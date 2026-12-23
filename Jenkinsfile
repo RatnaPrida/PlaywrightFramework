@@ -6,11 +6,6 @@ pipeline {
         CI = 'true'
     }
 
-    options {
-        timestamps()
-        timeout(time: 60, unit: 'MINUTES')
-    }
-
     stages {
 
         stage('Git Checkout') {
@@ -23,15 +18,13 @@ pipeline {
             }
         }
 
-        stage('Check Environment') {
+        stage('Node and npm Version') {
 
             steps {
 
                 bat 'node -v'
 
                 bat 'npm -v'
-
-                bat 'git --version'
             }
         }
 
@@ -49,7 +42,7 @@ pipeline {
 
             steps {
 
-                echo 'Installing Chromium'
+                echo 'Installing Chromium browser'
 
                 bat 'npx playwright install chromium'
             }
@@ -59,28 +52,13 @@ pipeline {
 
             steps {
 
-                echo 'Executing Playwright Cucumber Tests'
+                echo 'Running Playwright Cucumber Tests'
 
                 bat 'npm run test:cucumber'
             }
         }
 
-    
-
-	stage('Generate Allure Report') {
-
-    steps {
-
-        echo 'Generating Allure Report'
-
-        allure([
-            includeProperties: false,
-            jdk: '',
-            results: [[path: 'allure-results']]
-        ])
-
     }
-}
 
     post {
 
@@ -96,12 +74,12 @@ pipeline {
 
         success {
 
-            echo 'Playwright Execution SUCCESS'
+            echo 'Automation Execution Successful'
         }
 
         failure {
 
-            echo 'Playwright Execution FAILED'
+            echo 'Automation Execution Failed'
         }
 
     }
