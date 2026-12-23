@@ -10,7 +10,9 @@
   "type": "module",
   "devDependencies": {
     "@playwright/test": "^1.63.0",
-    "@types/node": "^22.20.2"
+    "@types/node": "^22.20.2",
+    "allure-commandline": "^2.46.2",
+    "allure-cucumberjs": "^3.16.0"
   },
   "dependencies": {
     "@cucumber/cucumber": "^13.3.0",
